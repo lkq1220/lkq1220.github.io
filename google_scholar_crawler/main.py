@@ -108,6 +108,67 @@ def _fetch_author_data():
     return author
 
 
+def _fetch_serpapi(key):
+    """Read the same Scholar profile, never mix counts from different indexes."""
+    papers = {}
+    for start in range(0, 1000, 100):
+        response = requests.get("https://serpapi.com/search.json", params={
+            "engine": "google_scholar_author", "author_id": SCHOLAR_ID,
+            "hl": "en", "num": 100, "cstart": start, "api_key": key,
+        }, timeout=(10, 60))
+        if response.status_code != 200:
+            raise RuntimeError("SerpApi unavailable")
+        page = response.json()
+        if page.get("error") or not page.get("articles"):
+            raise ValueError("Missing articles")
+        if start == 0:
+            author = {"scholar_id": SCHOLAR_ID, "name": page["author"]["name"],
+                      "source": "SerpApi", "publications": papers}
+            for row in page["cited_by"]["table"]:
+                for label, metric in (("citations", "citedby"), ("h_index", "hindex"),
+                                      ("i10_index", "i10index")):
+                    if label in row:
+                        values = row[label]
+                        author[metric] = _counter(str(values["all"]))
+                        for period, value in values.items():
+                            if period.startswith("since_"):
+                                author[metric + "5y"] = _counter(str(value))
+            if "citedby" not in author:
+                raise ValueError("Missing citation total")
+        for article in page["articles"]:
+            pid = article["citation_id"]
+            if not pid.startswith(SCHOLAR_ID + ":") or pid in papers or not article["title"].strip():
+                raise ValueError("Unexpected publication")
+            count = (article.get("cited_by") or {}).get("value")
+            papers[pid] = {
+                "author_pub_id": pid,
+                "bib": {"title": article["title"], "author": article.get("authors", ""),
+                        "citation": article.get("publication", ""), "pub_year": article.get("year", "")},
+                "num_citations": 0 if count is None else _counter(str(count)),
+            }
+        if not page.get("serpapi_pagination", {}).get("next"):
+            author["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+            return author
+        if len(page["articles"]) != 100:
+            raise ValueError("Incomplete page")
+    raise RuntimeError("Pagination did not finish")
+
+
+def _refresh():
+    try:
+        return _fetch_author_data()
+    except (requests.RequestException, RuntimeError, ValueError):
+        key = os.environ.get("SERPAPI_KEY", "").strip()
+        if not key:
+            raise
+    print("::warning::Direct Scholar request failed. Trying SerpApi.")
+    try:
+        return _fetch_serpapi(key)
+    except Exception as exc:
+        # Request exceptions can include the full URL with its secret query string.
+        raise RuntimeError(f"SerpApi refresh failed ({type(exc).__name__})") from None
+
+
 def _write_results(author, results_dir):
     results_dir.mkdir(parents=True, exist_ok=True)
     data_path = results_dir / "gs_data.json"
@@ -121,7 +182,7 @@ def _write_results(author, results_dir):
 def main(results_dir=RESULTS_DIR):
     existing_data = _load_existing_data(results_dir)
     try:
-        author = _fetch_author_data()
+        author = _refresh()
     except Exception as exc:
         if existing_data:
             # Keep the last successful timestamp and count, but mark this run as failed.

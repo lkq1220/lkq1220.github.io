@@ -2,8 +2,14 @@ name: Get Citation Data
 
 on:
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/google_scholar_crawler.yaml'
+      - 'google_scholar_crawler/**'
   schedule:
-    - cron: '0 8 * * *'
+    - cron: '23 3 * * *'
+    - cron: '37 15 * * *'
 
 permissions:
   contents: write
@@ -14,12 +20,18 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ${{ github.event.schedule == '23 3 * * *' && 'ubuntu-latest' || 'macos-latest' }}
+    timeout-minutes: 10
     env:
       GOOGLE_SCHOLAR_ID: g9xvPCAAAAAJ
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check out the current citation snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: google-scholar-stats
+          path: google_scholar_crawler/results
 
       - uses: actions/setup-python@v5
         with:
@@ -27,40 +39,40 @@ jobs:
           cache: pip
           cache-dependency-path: google_scholar_crawler/requirements.txt
 
-      - name: Restore previous citation data
+      - name: Skip afternoon retry if already updated today (UTC)
+        id: check
+        if: github.event.schedule == '37 15 * * *'
         run: |
-          mkdir -p google_scholar_crawler/results
-          if git fetch origin google-scholar-stats:google-scholar-stats; then
-            if git show google-scholar-stats:gs_data.json > /tmp/gs_data.json 2>/dev/null; then
-              mv /tmp/gs_data.json google_scholar_crawler/results/gs_data.json
-            fi
-            if git show google-scholar-stats:gs_data_shieldsio.json > /tmp/gs_data_shieldsio.json 2>/dev/null; then
-              mv /tmp/gs_data_shieldsio.json google_scholar_crawler/results/gs_data_shieldsio.json
-            fi
-          fi
-
-      - name: Install requirements
-        run: |
-          python -m pip install --upgrade pip setuptools wheel
-          python -m pip install -r google_scholar_crawler/requirements.txt
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          with open('google_scholar_crawler/results/gs_data.json') as f:
+              data = json.load(f)
+          if data.get('updated', '')[:10] == str(datetime.now(timezone.utc).date()) and not data.get('citation_fetch_error'):
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                  print('fresh=true', file=out)
+          PY
 
       - name: Verify citation crawler
-        run: python -B -m unittest discover -s google_scholar_crawler -p test_main.py -v
+        if: steps.check.outputs.fresh != 'true'
+        run: |
+          python -m pip install -r google_scholar_crawler/requirements.txt
+          python -B -m unittest discover -s google_scholar_crawler -p test_main.py -v
 
       - name: Fetch citation data
-        id: fetch
+        if: steps.check.outputs.fresh != 'true'
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python google_scholar_crawler/main.py
 
-      - name: Publish citation data
-        if: ${{ !cancelled() && steps.fetch.outcome != 'skipped' && steps.fetch.outcome != '' }}
+      - name: Publish only successful updates
+        if: success() && steps.check.outputs.fresh != 'true'
+        working-directory: google_scholar_crawler/results
         run: |
-          cd google_scholar_crawler/results
-          git init
-          git checkout -b google-scholar-stats
-          git config --local user.name "github-actions[bot]"
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gs_data.json gs_data_shieldsio.json
-          git commit -m "Updated Citation Data"
-          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:google-scholar-stats --force
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Google Scholar citation data"
+            git push origin HEAD:google-scholar-stats
+          fi

@@ -32,7 +32,44 @@ def response(html=None, status=200):
     return Mock(status_code=status, text=html if html is not None else profile())
 
 
+@patch.dict("os.environ", SERPAPI_KEY="")
 class CitationCrawlerTests(unittest.TestCase):
+    @patch.dict("os.environ", SERPAPI_KEY="test-key")
+    @patch.object(crawler, "_fetch_author_data", side_effect=RuntimeError("HTTP 403"))
+    @patch.object(requests, "get")
+    def test_fallback_after_block(self, get, direct):
+        pid = crawler.SCHOLAR_ID + ":paper1"
+        page = {"author": {"name": "Kaiqiang Lin"},
+                "cited_by": {"table": [{"citations": {"all": 550, "since_2021": 539}},
+                                       {"h_index": {"all": 14}}]},
+                "articles": [{"citation_id": pid, "title": "Test", "cited_by": {"value": 101}}]}
+        get.return_value.status_code = 200
+        get.return_value.json.return_value = page
+        data = crawler._refresh()
+        self.assertEqual(data["citedby"], 550)
+        self.assertEqual(data["citedby5y"], 539)
+        self.assertEqual(data["hindex"], 14)
+        self.assertEqual(data["publications"][pid]["num_citations"], 101)
+        page["serpapi_pagination"] = {"next": "more"}
+        with self.assertRaises(RuntimeError):
+            crawler._refresh()
+        del page["serpapi_pagination"]
+        page["articles"][0]["citation_id"] = "other:paper1"
+        with self.assertRaises(RuntimeError):
+            crawler._refresh()
+
+    @patch.dict("os.environ", SERPAPI_KEY="test-key")
+    @patch.object(crawler, "_fetch_author_data", side_effect=requests.Timeout())
+    @patch.object(requests, "get", side_effect=requests.Timeout("url?api_key=test-key"))
+    def test_fallback_failure_does_not_publish_secret(self, get, direct):
+        with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()) as output:
+            results = Path(directory)
+            crawler._write_results({"citedby": 509, "updated": "old"}, results)
+            self.assertEqual(crawler.main(results), 1)
+            saved = (results / "gs_data.json").read_text()
+            self.assertNotIn("test-key", saved + output.getvalue())
+            self.assertEqual(json.loads(saved)["updated"], "old")
+
     def fetch(self, responses):
         session = Mock()
         session.get.side_effect = responses

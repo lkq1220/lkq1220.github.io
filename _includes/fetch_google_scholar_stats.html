@@ -9,13 +9,18 @@
     var statsPromise = null;
     var statsFetchedAt = 0;
 
+    function updatedAt(data) {
+      return Date.parse(String(data && data.updated || '').replace(' ', 'T').replace(/Z$/, '') + 'Z') || 0;
+    }
+
     function latestSnapshot(remote) {
-      if (!publishedStats) return remote;
-      if (!remote) return publishedStats;
-      function updatedAt(data) {
-        return Date.parse(String(data.updated || '').replace(' ', 'T').replace(/Z$/, '') + 'Z') || 0;
+      if (remote && Number.isInteger(remote.citedby) && remote.citedby >= 0 &&
+          remote.publications && Object.keys(remote.publications).length &&
+          (!publishedStats || remote.scholar_id === publishedStats.scholar_id) &&
+          updatedAt(remote) >= updatedAt(publishedStats)) {
+        publishedStats = remote;
       }
-      return updatedAt(remote) >= updatedAt(publishedStats) ? remote : publishedStats;
+      return publishedStats;
     }
 
     function cleanTitle(title) {
@@ -266,18 +271,18 @@
       var publicationIndex = buildPublicationIndex(publications);
       var hasPublicationData = publicationIndex.entries.length > 0;
       var totalCitation = document.getElementById('total_cit');
+      var stale = data && (data.citation_fetch_error || Date.now() - updatedAt(data) > 48 * 3600000);
+      var lastUpdate = 'Google Scholar · Last updated ' + (data && data.updated || 'unknown') + ' UTC';
 
       if (totalCitation) {
         totalCitation.textContent =
           data && data.citedby !== undefined && (hasPublicationData || !data.citation_fetch_error)
             ? data.citedby
             : '--';
-        if (data && data.citation_fetch_error) {
-          totalCitation.title = 'Google Scholar could not be refreshed. Last successful update: ' +
-            (data.updated || 'unknown') + ' UTC.';
-        } else {
-          totalCitation.removeAttribute('title');
+        if (stale && data.updated) {
+          totalCitation.textContent += ' (as of ' + data.updated.slice(0, 10) + ')';
         }
+        totalCitation.title = lastUpdate;
       }
 
       ensureCitationBadges().forEach(function (element) {
@@ -296,7 +301,7 @@
 
         element.textContent = 'Citations: ' + count;
         element.classList.add('is-loaded');
-        element.removeAttribute('title');
+        element.title = lastUpdate;
       });
     }
 
@@ -309,7 +314,7 @@
       if (!statsPromise) {
         renderCitationStats(publishedStats);
         statsFetchedAt = Date.now();
-        statsPromise = fetch(gsDataUrl, { cache: 'no-store' })
+        statsPromise = fetch(gsDataUrl + '?v=' + Math.floor(statsFetchedAt / 300000), { cache: 'no-store' })
           .then(function (response) {
             if (!response.ok) {
               throw new Error('Could not load Google Scholar citation data');
@@ -332,6 +337,9 @@
       });
     };
 
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) window.refreshGoogleScholarStats();
+    });
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', window.refreshGoogleScholarStats);
     } else {
