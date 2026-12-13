@@ -1,8 +1,8 @@
 {
   "scholar_id": "g9xvPCAAAAAJ",
   "name": "Kaiqiang Lin",
-  "citedby": 509,
-  "citedby5y": 498,
+  "citedby": 538,
+  "citedby5y": 526,
   "hindex": 13,
   "hindex5y": 13,
   "i10index": 15,
@@ -16,7 +16,7 @@
         "citation": "IEEE Internet of Things Journal 8 (8), 6565-6577 , 2020",
         "pub_year": "2020"
       },
-      "num_citations": 103
+      "num_citations": 106
     },
     "g9xvPCAAAAAJ:_FxGoFyzp5QC": {
       "author_pub_id": "g9xvPCAAAAAJ:_FxGoFyzp5QC",
@@ -26,7 +26,7 @@
         "citation": "Internet of Things 22, 100776 , 2023",
         "pub_year": "2023"
       },
-      "num_citations": 53
+      "num_citations": 58
     },
     "g9xvPCAAAAAJ:UeHWp8X0CEIC": {
       "author_pub_id": "g9xvPCAAAAAJ:UeHWp8X0CEIC",
@@ -36,7 +36,7 @@
         "citation": "IEEE Transactions on Geoscience and Remote Sensing 58 (6), 4061-4075 , 2020",
         "pub_year": "2020"
       },
-      "num_citations": 43
+      "num_citations": 45
     },
     "g9xvPCAAAAAJ:zYLM7Y9cAGgC": {
       "author_pub_id": "g9xvPCAAAAAJ:zYLM7Y9cAGgC",
@@ -56,7 +56,7 @@
         "citation": "IEEE Communications Magazine 61 (5), 136-142 , 2022",
         "pub_year": "2022"
       },
-      "num_citations": 34
+      "num_citations": 33
     },
     "g9xvPCAAAAAJ:WF5omc3nYNoC": {
       "author_pub_id": "g9xvPCAAAAAJ:WF5omc3nYNoC",
@@ -66,7 +66,7 @@
         "citation": "Internet of Things 20, 100637 , 2022",
         "pub_year": "2022"
       },
-      "num_citations": 30
+      "num_citations": 32
     },
     "g9xvPCAAAAAJ:UebtZRa9Y70C": {
       "author_pub_id": "g9xvPCAAAAAJ:UebtZRa9Y70C",
@@ -76,7 +76,7 @@
         "citation": "IEEE Wireless Communications Letters 13 (2), 308-312 , 2023",
         "pub_year": "2023"
       },
-      "num_citations": 25
+      "num_citations": 27
     },
     "g9xvPCAAAAAJ:roLk4NBRz8UC": {
       "author_pub_id": "g9xvPCAAAAAJ:roLk4NBRz8UC",
@@ -86,7 +86,7 @@
         "citation": "Computer Networks 232, 109851 , 2023",
         "pub_year": "2023"
       },
-      "num_citations": 25
+      "num_citations": 27
     },
     "g9xvPCAAAAAJ:IjCSPb-OGe4C": {
       "author_pub_id": "g9xvPCAAAAAJ:IjCSPb-OGe4C",
@@ -116,7 +116,7 @@
         "citation": "2019 IEEE 44th Conference on Local Computer Networks (LCN), 51-59 , 2019",
         "pub_year": "2019"
       },
-      "num_citations": 22
+      "num_citations": 23
     },
     "g9xvPCAAAAAJ:2osOgNQ5qMEC": {
       "author_pub_id": "g9xvPCAAAAAJ:2osOgNQ5qMEC",
@@ -126,7 +126,7 @@
         "citation": "Journal of Applied Physics 126 (2) , 2019",
         "pub_year": "2019"
       },
-      "num_citations": 19
+      "num_citations": 20
     },
     "g9xvPCAAAAAJ:LkGwnXOMwfcC": {
       "author_pub_id": "g9xvPCAAAAAJ:LkGwnXOMwfcC",
@@ -136,7 +136,7 @@
         "citation": "IEEE Internet of Things Journal 10 (19), 17557-17570 , 2023",
         "pub_year": "2023"
       },
-      "num_citations": 13
+      "num_citations": 14
     },
     "g9xvPCAAAAAJ:MXK_kJrjxJIC": {
       "author_pub_id": "g9xvPCAAAAAJ:MXK_kJrjxJIC",
@@ -156,7 +156,7 @@
         "citation": "2021 IEEE Wireless Communications and Networking Conference (WCNC), 1-6 , 2021",
         "pub_year": "2021"
       },
-      "num_citations": 10
+      "num_citations": 12
     },
     "g9xvPCAAAAAJ:hqOjcs7Dif8C": {
       "author_pub_id": "g9xvPCAAAAAJ:hqOjcs7Dif8C",
@@ -176,7 +176,7 @@
         "citation": "IEEE Internet of Things Magazine 8 (2), 70-76 , 2025",
         "pub_year": "2025"
       },
-      "num_citations": 7
+      "num_citations": 8
     },
     "g9xvPCAAAAAJ:KlAtU1dfN6UC": {
       "author_pub_id": "g9xvPCAAAAAJ:KlAtU1dfN6UC",
@@ -186,7 +186,7 @@
         "citation": "IEEE Internet of Things Journal , 2025",
         "pub_year": "2025"
       },
-      "num_citations": 5
+      "num_citations": 8
     },
     "g9xvPCAAAAAJ:kNdYIx-mwKoC": {
       "author_pub_id": "g9xvPCAAAAAJ:kNdYIx-mwKoC",
@@ -196,7 +196,7 @@
         "citation": "IEEE Wireless Communications , 2025",
         "pub_year": "2025"
       },
-      "num_citations": 3
+      "num_citations": 5
     },
     "g9xvPCAAAAAJ:qjMakFHDy7sC": {
       "author_pub_id": "g9xvPCAAAAAJ:qjMakFHDy7sC",
@@ -236,7 +236,7 @@
         "citation": "IEEE Transactions on Green Communications and Networking 10, 1618-1632 , 2025",
         "pub_year": "2025"
       },
-      "num_citations": 1
+      "num_citations": 3
     },
     "g9xvPCAAAAAJ:YsMSGLbcyi4C": {
       "author_pub_id": "g9xvPCAAAAAJ:YsMSGLbcyi4C",
@@ -256,7 +256,7 @@
         "citation": "arXiv preprint arXiv:2610.33202 , 2026",
         "pub_year": "2026"
       },
-      "num_citations": 0
+      "num_citations": 1
     },
     "g9xvPCAAAAAJ:Zph67rFs4hoC": {
       "author_pub_id": "g9xvPCAAAAAJ:Zph67rFs4hoC",
@@ -278,17 +278,16 @@
       },
       "num_citations": 0
     },
-    "g9xvPCAAAAAJ:_kc_bZDykSQC": {
-      "author_pub_id": "g9xvPCAAAAAJ:_kc_bZDykSQC",
+    "title:max-min-throughput-in-rsma-aided-swipt": {
       "bib": {
-        "title": "Connectivity Analysis of LoRaWAN",
+        "title": "Max-Min Throughput in RSMA-Aided SWIPT for Sustainable Internet of Underground Things: A Deep Reinforcement Learning Approach",
         "author": "K Lin, MS Alouini",
-        "citation": "IEEE Internet of Things Journal , 2025",
-        "pub_year": "2025"
+        "citation": "IEEE Internet of Things Journal",
+        "pub_year": "2026"
       },
       "num_citations": 0
     }
   },
-  "updated": "2026-11-01 14:55:03",
-  "citation_fetch_error": "RuntimeError: Google Scholar returned HTTP 403; not publishing stale data"
+  "updated": "2026-12-13 08:13:12",
+  "source": "Google Scholar profile supplied by author"
 }
