@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/google_scholar_crawler.yaml'
       - 'google_scholar_crawler/**'
+      - '_data/google_scholar_stats.json'
   schedule:
     - cron: '23 3 * * *'
     - cron: '37 15 * * *'
@@ -63,7 +64,7 @@ jobs:
         if: steps.check.outputs.fresh != 'true'
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-        run: python google_scholar_crawler/main.py
+        run: python google_scholar_crawler/main.py --snapshot _data/google_scholar_stats.json
 
       - name: Publish only successful updates
         if: success() && steps.check.outputs.fresh != 'true'

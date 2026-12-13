@@ -179,10 +179,18 @@ def _write_results(author, results_dir):
     }) + "\n", encoding="utf-8")
 
 
-def main(results_dir=RESULTS_DIR):
+def main(results_dir=RESULTS_DIR, snapshot=None):
     existing_data = _load_existing_data(results_dir)
     try:
-        author = _refresh()
+        # Sync a newer author-provided profile once, even when Scholar blocks CI.
+        saved = json.loads(snapshot.read_text(encoding="utf-8")) if snapshot else None
+        if (saved and saved.get("scholar_id") == SCHOLAR_ID and saved.get("publications")
+                and not saved.get("citation_fetch_error")
+                and saved.get("updated", "") > (existing_data or {}).get("updated", "")):
+            author = saved
+            print("Syncing author-provided Google Scholar snapshot")
+        else:
+            author = _refresh()
     except Exception as exc:
         if existing_data:
             # Keep the last successful timestamp and count, but mark this run as failed.
@@ -192,12 +200,13 @@ def main(results_dir=RESULTS_DIR):
         return 1
 
     _write_results(author, results_dir)
-    print(f"Fetched {author['citedby']} citations across {len(author['publications'])} publications; updated {author['updated']} UTC")
+    print(f"Saved {author['citedby']} citations across {len(author['publications'])} publications; updated {author['updated']} UTC")
     return 0
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
+    parser.add_argument("--snapshot", type=Path)
     args = parser.parse_args()
-    raise SystemExit(main(args.output_dir))
+    raise SystemExit(main(args.output_dir, args.snapshot))

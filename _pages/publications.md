@@ -10,16 +10,15 @@ sidebar: true
     <li><a href="#journal-lead">📄 Journals (Lead)</a></li>
     <li><a href="#journal-coauthor">🤝 Journals (Co-author)</a></li>
     <li><a href="#conferences">🎤 Conferences</a></li>
-	<li><a href="#Patent">📌 Patent</a></li>
+    <li><a href="#preprints">📝 Preprints</a></li>
+    <li><a href="#Patent">📌 Patent</a></li>
   </ul>
 </nav>
 
 
 
 # 📑 Journals (Lead)  {#journal-lead}
-1. **Kaiqiang Lin**\* and M.-S. Alouini, "Max-Min Throughput in RSMA-Aided SWIPT for Sustainable Internet of Underground Things: A Deep Reinforcement Learning Approach," submitted.
-
-1. **Kaiqiang Lin**\* and M.-S. Alouini, "[Terra-Fi: Decoupling Sensing and Wireless Depths for Sustainable Deep Underground Monitoring](https://arxiv.org/abs/2610.33202)," *arXiv preprint arXiv:2610.33202*, Oct. 2026.
+1. **Kaiqiang Lin**\* and M.-S. Alouini, "[Max-Min Throughput in RSMA-Aided SWIPT for Sustainable Internet of Underground Things: A Deep Reinforcement Learning Approach](https://doi.org/10.1109/JIOT.2026.3760655)," *IEEE Internet of Things Journal*, 2026. [arXiv](https://arxiv.org/abs/2611.19865)
 
 1. **Kaiqiang Lin**, Kangchun Zhao, and Y. Mao\*, "[Deep Reinforcement Learning-Based Cooperative Rate Splitting for Satellite-to-Underground Communication Networks](https://ieeexplore.ieee.org/document/11503457)," *IEEE Transactions on Vehicular Technology*, vol. 75, no. 9, pp. 21980-21985, Sep. 2026.
 
@@ -29,9 +28,9 @@ sidebar: true
 
 1. **Kaiqiang Lin**\* and M.-S. Alouini, "[Connectivity Analysis of LoRaWAN-Based Non-Terrestrial Networks for Subterranean mMTC](https://ieeexplore.ieee.org/abstract/document/11165344)," *IEEE Internet of Things Journal*, vol. 12, no. 23, pp. 50604-50616, Dec. 2025. <a href="https://github.com/lkq1220/UtNTN-Simlator" class="pub-badge pub-code"><i class="fab fa-github"></i> Code</a>
 
-1. **Kaiqiang Lin**, Y. Mao\*, "[RIS-aided Wireless-Powered Backscatter Communications for Sustainable Internet of Underground Things)](https://ieeexplore.ieee.org/abstract/document/10907817)," *IEEE Internet of Things Magazine*, vol. 8, no. 2, pp. 70-76, Mar. 2025.
+1. **Kaiqiang Lin** and Y. Mao\*, "[RIS-Aided Wireless-Powered Backscatter Communications for Sustainable Internet of Underground Things](https://ieeexplore.ieee.org/abstract/document/10907817)," *IEEE Internet of Things Magazine*, vol. 8, no. 2, pp. 70-76, Mar. 2025.
 
-1. **Kaiqiang Lin**, M. A. Ullah, H. Alves, K. Mikhaylov, and T. Hao\*, "[LoRaWAN Underground-to-Satellite Connectivity for Enabling Subterranean mMTC: An Urban Underground Pipelines Monitoring Case Study](https://www.sciencedirect.com/science/article/pii/S1570870524003585)," *Ad Hoc Networks*, vol. 169, p. 103747, Mar. 2025. <a href="https://github.com/lkq1220/UtS-Simlator-for-pipeline-monitoring" class="pub-badge pub-code"><i class="fab fa-github"></i> Code</a>
+1. **Kaiqiang Lin**, M. A. Ullah, L. Lei, H. Alves, K. Mikhaylov, and T. Hao\*, "[Performance Analysis of LoRaWAN Underground-to-Satellite Connectivity: An Urban Underground Pipelines Monitoring Case Study](https://www.sciencedirect.com/science/article/pii/S1570870524003585)," *Ad Hoc Networks*, vol. 169, p. 103747, Mar. 2025. <a href="https://github.com/lkq1220/UtS-Simlator-for-pipeline-monitoring" class="pub-badge pub-code"><i class="fab fa-github"></i> Code</a>
 
 1. **Kaiqiang Lin**, M. A. Ullah, H. Alves, K. Mikhaylov, and T. Hao\*, "[Energy Efficiency Optimization for Subterranean LoRaWAN Using A Reinforcement Learning Approach: A Direct-to-Satellite Scenario](https://ieeexplore.ieee.org/document/10297305)," *IEEE Wireless Communications Letters*, vol. 13, no. 2, pp. 308-312, Feb. 2024.
 
@@ -41,9 +40,9 @@ sidebar: true
 
 1. **Kaiqiang Lin**, O. L. A. López, H. Alves, D. Chapman, N. Metje, G. Zhao, and T. Hao\*, "[Throughput optimization in backscatter-assisted wireless-powered underground sensor networks for smart agriculture](https://www.sciencedirect.com/science/article/pii/S2542660522001184)," *Internet of Things*, vol. 20, p. 100637, Nov. 2022.
 
-1. **Kaiqiang Lin** and T. Hao\*, "[Experimental Link Quality Analysis for LoRa-Based Wireless Underground Sensor Networks](https://ieeexplore.ieee.org/document/9295338)," *IEEE Internet of Things Journal*,vol. 8, no. 8, pp. 6565-6577, Apr. 2021.
+1. **Kaiqiang Lin** and T. Hao\*, "[Experimental Link Quality Analysis for LoRa-Based Wireless Underground Sensor Networks](https://ieeexplore.ieee.org/document/9295338)," *IEEE Internet of Things Journal*, vol. 8, no. 8, pp. 6565-6577, Apr. 2021.
 
-1. **Kaiqiang Lin**, and T. Hao\*, "[Link Quality Analysis of Wireless Sensor Networks for Underground Infrastructure Monitoring: A Non-Backfilled Scenario](https://ieeexplore.ieee.org/document/9274410)," *IEEE Sensors Journal*, vol. 21, no. 5, pp. 7006-7014, Mar. 2021.
+1. **Kaiqiang Lin** and T. Hao\*, "[Link Quality Analysis of Wireless Sensor Networks for Underground Infrastructure Monitoring: A Non-Backfilled Scenario](https://ieeexplore.ieee.org/document/9274410)," *IEEE Sensors Journal*, vol. 21, no. 5, pp. 7006-7014, Mar. 2021.
 
 
 # 🤝 Journals (Co-author)  {#journal-coauthor}
@@ -52,7 +51,7 @@ sidebar: true
 
 1. Z. Zhang, **Kaiqiang Lin**, and T. Hao\*, "[Multi-UAV-Assisted Cooperative Localization of Underground Sensor Nodes Using Multi-Objective Reinforcement Learning](https://ieeexplore.ieee.org/abstract/document/11357556/)," *IEEE Internet of Things Journal*, vol. 13, no. 7, pp. 13527-13545, Apr. 2026.
 
-1. L. Lei, **Kaiqiang Lin**, and T. Hao\*, "[Suppression of Signal Distortion Within CSI Ratio Based Wireless Sensing by Orthogonal Antennas](https://ieeexplore.ieee.org/document/10577548)," *IEEE Sensors Journal*, vol. 24, no. 20, pp. 32356-32367, Oct. 2024.
+1. L. Lei, **Kaiqiang Lin**, and T. Hao\*, "[Suppression of Signal Distortion Within CSI Ratio-Based Wireless Sensing by Orthogonal Antennas](https://ieeexplore.ieee.org/document/10577548)," *IEEE Sensors Journal*, vol. 24, no. 20, pp. 32356-32367, Oct. 2024.
 
 1. G. Zhao, **Kaiqiang Lin**, and T. Hao\*, "[A Feasibility Study of LoRaWAN-Based Wireless Underground Sensor Networks for Underground Monitoring](https://www.sciencedirect.com/science/article/pii/S1389128623002967)," *Computer Networks*, vol. 232, p. 109851, Aug. 2023.
 
@@ -60,12 +59,12 @@ sidebar: true
 
 1. T. Hao\*, W. Zheng, W. He, and **Kaiqiang Lin**, "[Air-Ground Impedance Matching by Depositing Metasurfaces for Enhanced GPR Detection](https://ieeexplore.ieee.org/document/8960546)," *IEEE Transactions on Geoscience and Remote Sensing*, vol. 58, no. 6, pp. 4061-4075, Jun. 2020.
 
-1. W. He, T. Hao\*, H. Ke, W. Zheng, and **Kaiqiang Lin**, "[Joint Time-Frequency Analysis of Ground Penetrating Radar Data Based on Variational Mode Decompositio](https://www.sciencedirect.com/science/article/pii/S0926985119309528)," *Journal of Applied Geophysics*, vol. 181, p. 104146, Oct. 2020.
+1. W. He, T. Hao\*, H. Ke, W. Zheng, and **Kaiqiang Lin**, "[Joint Time-Frequency Analysis of Ground Penetrating Radar Data Based on Variational Mode Decomposition](https://www.sciencedirect.com/science/article/pii/S0926985119309528)," *Journal of Applied Geophysics*, vol. 181, p. 104146, Oct. 2020.
 
 1. T. Hao\*, W. Zheng, W. Wang, Y. Zhou, J. Bai, **Kaiqiang Lin**, and Z. Yu, "[Electrically Thin Metasurface for Broadband Transmission Enhancement by Manipulating the Amplitude and Phase of the Reflection Coefficients](https://pubs.aip.org/aip/jap/article/126/2/025303/156452/Electrically-thin-metasurface-for-broadband)," *Journal of Applied Physics*, vol. 126, no. 2, p. 025303, Jul. 2019.
 
 # 🎤 Conferences  {#conferences}
-1. **Kaiqiang Lin**\* and M.-S. Alouini, "[Toward Sustainable Internet of Underground Things: A LoRaWAN and Wireless Energy Transfer Integration Approach](https://content.ampp.org/mecc/proceedings-abstract/MECC_NOV2025/2025/1/107034)," *2025 19th Middle East Corrosion Conference and Exhibition*, Dammam, Kingdom of Saudi Arabia. (**Oral presentation**)
+1. **Kaiqiang Lin**\* and M.-S. Alouini, "[Toward Sustainable Internet of Underground Things: A LoRaWAN and Wireless Energy Transfer Integration Approach](https://content.ampp.org/mecc/proceedings-abstract/MECC_NOV2025/2025/1/107034)," *2025 19th Middle East Corrosion Conference and Exhibition*, Dammam, Kingdom of Saudi Arabia, 2025, pp. 1–4. (**Oral presentation**)
 
 1. **Kaiqiang Lin**, T. Hao\*, "[Adaptive Selection of Transmission Configuration for LoRa-Based Wireless Underground Sensor Networks](https://ieeexplore.ieee.org/document/9417371)," *2021 IEEE Wireless Communications and Networking Conference (WCNC)*, Nanjing, China, 2021, pp. 1–6. (**Oral presentation**)
 
@@ -76,6 +75,10 @@ sidebar: true
 1. L. Lei, W. Zhai, **Kaiqiang Lin**, N. Metje, and T. Hao\*, "[Experimental Evaluation of UG2AG Wireless Communication Channel for LoRaWAN-Based Underground Infrastructure Monitoring](https://ieeexplore.ieee.org/document/10507354)," *2023 9th International Conference on Computer and Communications (ICCC)*, Chengdu, China, 2023, pp. 914–918.
 
 1. W. He, T. Hao\*, H. Ke, and **Kaiqiang Lin**, "[VMD Analysis of RF-Tagged Buried Pipes for GPR Applications](https://ieeexplore.ieee.org/document/9038427)," *2019 IEEE Asia-Pacific Microwave Conference (APMC)*, Singapore, 2019, pp. 560–562.
+
+# 📝 Preprints  {#preprints}
+
+1. **Kaiqiang Lin**\* and M.-S. Alouini, "[Terra-Fi: Decoupling Sensing and Wireless Depths for Sustainable Deep Underground Monitoring](https://arxiv.org/abs/2610.33202)," *arXiv preprint arXiv:2610.33202*, Oct. 2026.
 
 # 📌 Patent  {#Patent}
 1. **Kaiqiang Lin** and T. Hao, “Spreading Factor Allocation Method for LoRaWAN-Based Underground Direct-to-Satellite Systems,” Chinese Patent No. ZL202311377712.0, granted Sep. 23, 2026.

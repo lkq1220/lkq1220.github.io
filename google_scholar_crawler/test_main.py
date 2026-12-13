@@ -34,6 +34,24 @@ def response(html=None, status=200):
 
 @patch.dict("os.environ", SERPAPI_KEY="")
 class CitationCrawlerTests(unittest.TestCase):
+    def test_newer_snapshot_syncs_once_then_resumes_live_updates(self):
+        saved, _ = crawler._parse_profile(profile(count="538"))
+        saved["updated"] = "2026-12-13 08:00:00"
+        fresh = dict(saved, updated="2026-12-14 08:00:00", citedby=539)
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+                crawler, "_refresh", return_value=fresh) as fetch:
+            results = Path(directory)
+            snapshot = results / "saved.json"
+            snapshot.write_text(json.dumps(saved), encoding="utf-8")
+            crawler._write_results(dict(saved, updated="2026-11-01 14:55:03", citedby=509), results)
+            self.assertEqual(crawler.main(results, snapshot), 0)
+            fetch.assert_not_called()
+            self.assertEqual(crawler._load_existing_data(results), saved)
+            self.assertEqual(json.loads((results / "gs_data_shieldsio.json").read_text())["message"], "538")
+            self.assertEqual(crawler.main(results, snapshot), 0)
+            fetch.assert_called_once()
+            self.assertEqual(crawler._load_existing_data(results), fresh)
+
     @patch.dict("os.environ", SERPAPI_KEY="test-key")
     @patch.object(crawler, "_fetch_author_data", side_effect=RuntimeError("HTTP 403"))
     @patch.object(requests, "get")

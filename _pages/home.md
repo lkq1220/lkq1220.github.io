@@ -66,7 +66,7 @@ My main research focuses on sustainable and massive underground infrastructure m
     >{{ site.data.site_stats.visitors }}</span>
   </span>
   <span class="site-stat-item">
-    Citations <span id="total_cit">...</span>
+    Citations <span id="total_cit" title="Google Scholar · Last updated {{ site.data.google_scholar_stats.updated }} UTC">{{ site.data.google_scholar_stats.citedby }}</span>
   </span>
   <script>
     (function () {
